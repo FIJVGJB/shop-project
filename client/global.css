@@ -1,0 +1,150 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 255 100% 61%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 191 100% 75%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 0 0% 35%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 255 100% 61%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 255 100% 61%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 8%;
+
+    --sidebar-foreground: 0 0% 90%;
+
+    --sidebar-primary: 255 100% 61%;
+
+    --sidebar-primary-foreground: 0 0% 10%;
+
+    --sidebar-accent: 191 100% 75%;
+
+    --sidebar-accent-foreground: 0 0% 10%;
+
+    --sidebar-border: 0 0% 20%;
+
+    --sidebar-ring: 255 100% 61%;
+  }
+
+  .dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 255 100% 61%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 191 100% 75%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 0 0% 35%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 255 100% 61%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 255 100% 61%;
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 255 100% 61%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 191 100% 75%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 255 100% 61%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .glass-darker {
+    @apply bg-black/30 backdrop-blur-lg border border-white/10;
+  }
+
+  .neon-glow {
+    @apply text-neon-purple drop-shadow-lg;
+  }
+
+  .glow-border {
+    @apply border border-neon-purple/30 shadow-lg shadow-neon-purple/20;
+  }
+
+  .gradient-neon {
+    @apply bg-gradient-to-r from-neon-purple to-neon-cyan;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-neon-purple/30;
+  }
+
+  .card-glass {
+    @apply glass p-6 rounded-lg transition-all duration-300 hover:border-neon-purple/50;
+  }
+}
